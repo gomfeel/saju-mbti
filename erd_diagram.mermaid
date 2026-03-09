@@ -1,0 +1,110 @@
+---
+title: "이음 — 사주+MBTI 관계 분석 서비스 ERD"
+---
+erDiagram
+    rooms ||--o{ participants : "1:N 방에 참여"
+    rooms ||--o| room_team_analyses : "1:1 팀 분석"
+    rooms ||--o{ pair_compatibilities : "1:N 쌍별 궁합"
+    rooms ||--o{ combination_analyses : "1:N 조합 결과"
+
+    participants ||--o| individual_analyses : "1:1 개인 분석"
+    participants }o--o{ combination_analyses : "N:M 조합 멤버"
+
+    room_team_analyses ||--o{ room_team_category_scores : "1:N 항목별 점수"
+
+    pair_compatibilities }o--|| participants : "참여자 A"
+    pair_compatibilities }o--|| participants : "참여자 B"
+
+    rooms {
+        uuid id PK "방 고유 ID (roomId)"
+        varchar name "방 이름 (기본: 우리 모임 궁합방)"
+        varchar pin_hash "PIN 해시값"
+        uuid host_participant_id FK "방장 참여자 ID"
+        smallint participant_count "현재 참여 인원 (max 10)"
+        timestamptz created_at "생성 시각"
+        timestamptz updated_at "수정 시각"
+    }
+
+    participants {
+        uuid id PK "참여자 고유 ID"
+        uuid room_id FK "방 ID"
+        varchar name "이름 (공개)"
+        date birth_date "생년월일 (비공개)"
+        varchar calendar_type "양력solar 음력lunar"
+        varchar birth_time "출생시간 (비공개, 선택)"
+        varchar gender "성별 male female"
+        varchar mbti "MBTI 4자 (공개)"
+        varchar zodiac_animal "띠 (자동계산)"
+        boolean is_host "방장 여부"
+        timestamptz joined_at "참여 시각"
+    }
+
+    individual_analyses {
+        uuid id PK "분석 고유 ID"
+        uuid participant_id FK "참여자 ID (UNIQUE)"
+        varchar summary_title "한줄 타이틀"
+        text personality_summary "종합 성향"
+        text strengths "강점"
+        text weaknesses "약점"
+        text romance_style "연애 성향"
+        text social_style "대인관계 스타일"
+        text conflict_triggers "갈등 유발 포인트"
+        varchar team_role "팀 역할"
+        timestamptz created_at "생성 시각"
+    }
+
+    room_team_analyses {
+        uuid id PK "팀 분석 고유 ID"
+        uuid room_id FK "방 ID (UNIQUE)"
+        smallint overall_score "종합 궁합 점수 0~100"
+        varchar one_liner "한줄평"
+        text team_summary "팀 종합 분석"
+        uuid best_pair_a_id FK "베스트 조합 A"
+        uuid best_pair_b_id FK "베스트 조합 B"
+        uuid worst_pair_a_id FK "워스트 조합 A"
+        uuid worst_pair_b_id FK "워스트 조합 B"
+        text team_vibe "팀 분위기"
+        jsonb role_distribution "역할 분포"
+        text collaboration_points "협업 포인트"
+        text conflict_risks "충돌 가능 지점"
+        text synergy_tip "시너지 팁"
+        timestamptz created_at "생성 시각"
+        timestamptz updated_at "갱신 시각"
+    }
+
+    room_team_category_scores {
+        uuid id PK "항목 점수 ID"
+        uuid team_analysis_id FK "팀 분석 ID"
+        varchar category "항목 코드"
+        smallint score "점수 0~100"
+        varchar one_liner "한줄 요약"
+        text description "상세 분석"
+    }
+
+    pair_compatibilities {
+        uuid id PK "쌍별 궁합 ID"
+        uuid room_id FK "방 ID"
+        uuid participant_a_id FK "참여자 A (ID 작은 쪽)"
+        uuid participant_b_id FK "참여자 B (ID 큰 쪽)"
+        smallint compatibility_score "궁합 점수 0~100"
+        smallint relationship_level "관계 등급 1~5"
+        timestamptz created_at "생성 시각"
+    }
+
+    combination_analyses {
+        uuid id PK "조합 분석 ID"
+        uuid room_id FK "방 ID"
+        varchar member_hash "멤버 조합 해시 (캐시키)"
+        smallint overall_score "종합 궁합 점수"
+        varchar relationship_keyword "관계 키워드"
+        text good_points "잘 맞는 포인트"
+        text conflict_points "갈등 포인트"
+        text together_vibe "함께 있을 때 분위기"
+        varchar recommended_type "추천 관계 유형"
+        timestamptz created_at "생성 시각"
+    }
+
+    combination_members {
+        uuid combination_id PK "조합 분석 ID"
+        uuid participant_id PK "참여자 ID"
+    }

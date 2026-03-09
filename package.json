@@ -1,0 +1,19 @@
+{
+  "name": "saju-mbti",
+  "version": "1.0.0",
+  "description": "Saju calculation module using lunar-javascript",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/saju-calculator.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "lunar-javascript": "^1.7.7",
+    "pg": "^8.20.0"
+  }
+}

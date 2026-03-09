@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>우리 모임 대시보드</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6B5CED",
+                        "primary-light": "#8E83F0",
+                        "background-light": "#F8F9FE",
+                        "background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-primary-light": "#1A1A1A",
+                        "text-primary-dark": "#F3F4F6",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#9CA3AF",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#374151",
+                        "highlight": "#FBBF24"
+                    },
+                    fontFamily: {
+                        display: ["'Noto Sans KR'", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }.scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-primary-light dark:text-text-primary-dark transition-colors duration-300 min-h-screen flex flex-col relative pb-24">
+<header class="pt-12 pb-4 px-5 flex items-center bg-background-light dark:bg-background-dark sticky top-0 z-10">
+<button class="text-text-secondary-light dark:text-text-secondary-dark flex items-center">
+<span class="material-icons text-xl">arrow_back</span>
+<span class="ml-1 text-sm font-medium">이음</span>
+</button>
+</header>
+<main class="flex-1 px-5 flex flex-col max-w-md mx-auto w-full">
+<div class="text-center mt-2 mb-6">
+<div class="flex items-center justify-center gap-2 mb-1">
+<h1 class="text-2xl font-bold text-text-primary-light dark:text-text-primary-dark tracking-tight">우리 모임</h1>
+<button class="text-text-secondary-light dark:text-text-secondary-dark hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors">
+<span class="material-icons text-xl">settings</span>
+</button>
+</div>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">6명 참여 중</p>
+</div>
+<div class="flex justify-center gap-3 mb-8">
+<button class="flex items-center justify-center gap-1.5 bg-primary text-white py-2.5 px-5 rounded-full text-sm font-medium shadow-sm hover:bg-primary-light transition-colors shadow-primary/20">
+<span class="material-icons text-[18px]">share</span>
+                공유하기
+            </button>
+<button class="flex items-center justify-center gap-1.5 bg-surface-light dark:bg-surface-dark border border-primary text-text-primary-light dark:text-text-primary-dark py-2.5 px-5 rounded-full text-sm font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons text-[18px] text-primary">add</span>
+                새 모임 만들기
+            </button>
+</div>
+<div class="flex gap-5 border-b border-border-light dark:border-border-dark mb-6 overflow-x-auto scrollbar-hide px-1">
+<button class="text-base font-bold text-text-primary-light dark:text-text-primary-dark pb-3 border-b-2 border-text-primary-light dark:border-text-primary-dark px-2 whitespace-nowrap">
+                메인
+            </button>
+<button class="text-base font-medium text-text-secondary-light dark:text-text-secondary-dark pb-3 px-2 hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors whitespace-nowrap">
+                조합 궁합
+            </button>
+<button class="text-base font-medium text-text-secondary-light dark:text-text-secondary-dark pb-3 px-2 hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors whitespace-nowrap">
+                모임 분석
+            </button>
+<button class="text-base font-medium text-text-secondary-light dark:text-text-secondary-dark pb-3 px-2 hover:text-text-primary-light dark:hover:text-text-primary-dark transition-colors whitespace-nowrap">
+                참여자 분석
+            </button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-3xl p-6 shadow-sm border border-border-light dark:border-border-dark mb-6 flex flex-col items-center">
+<h2 class="text-lg font-bold text-text-primary-light dark:text-text-primary-dark mb-1">
+                궁합 지수 <span class="text-highlight text-xl">55</span>
+</h2>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-6 flex items-center gap-1">
+                알면 알수록 빠져드는 조합 <span class="text-red-500">🧑‍🤝‍🧑</span>
+</p>
+<div class="w-full max-w-[280px] mb-8 relative">
+<div class="absolute -top-7 left-[55%] -translate-x-1/2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-800 dark:text-yellow-200 text-[11px] font-bold py-1 px-3 rounded-full whitespace-nowrap">
+                    우리는 여기!
+                </div>
+<div class="h-2.5 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-highlight rounded-full" style="width: 55%;"></div>
+</div>
+<div class="flex justify-between mt-1.5 px-1">
+<span class="text-[10px] text-text-secondary-light dark:text-text-secondary-dark">0</span>
+<span class="text-[10px] text-text-secondary-light dark:text-text-secondary-dark">100</span>
+</div>
+</div>
+<div class="w-full aspect-[4/3] relative flex items-center justify-center mb-4 mt-2">
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+<line stroke="#A7F3D0" stroke-width="2" x1="100" x2="50" y1="50" y2="100"></line>
+<line stroke="#FDE68A" stroke-width="2" x1="100" x2="150" y1="50" y2="100"></line>
+<line stroke="#BFDBFE" stroke-width="2" x1="50" x2="150" y1="100" y2="100"></line>
+</svg>
+<div class="absolute top-[20%] left-1/2 -translate-x-1/2 flex flex-col items-center">
+<div class="w-14 h-14 bg-yellow-100 dark:bg-yellow-900 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center shadow-sm z-10">
+<img alt="Snake character icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtW1FTQoJkbRRvoeGNqmL3HazgN9-dOjGprJQkgjVoXBLz04Bni-HyGYUuByH-fzqLF4GWxjsYdqGoxHy27AQRv0ipxntqXjcccH0GeYl8dOrIhw2xI4GBfNptNY6yvfZ7uRzqRidPE0sJr4osFaHoIMa1I-KMWF2QPhQiI5kVfyvjqfvg7w2vS1x2KDncfK409fh3TuHZNmRnkhzyIpBkP31-eWPPx27jPHV8dstECuto5_UUKZUG2Deou23B1HuZgxoNHMPb-w"/>
+</div>
+<span class="text-[11px] font-medium text-text-primary-light dark:text-text-primary-dark mt-1.5 bg-surface-light dark:bg-surface-dark px-2 py-0.5 rounded-full shadow-sm">김철수</span>
+</div>
+<div class="absolute bottom-[20%] left-[20%] flex flex-col items-center">
+<div class="w-14 h-14 bg-red-100 dark:bg-red-900 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center shadow-sm z-10">
+<img alt="Deer character icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5ryP49CykNX7bI_c-0Vv-vyePo9foU-ympAU2my7LJlDOaZNac065HmFHIf2_p2iHmo0vrijYxYipBfyt7w9J7yGmIicqUnXaHmNtHFX6HEo5Xlv-LSoJiFg7FtTpgolXrIWB4arQhKffYMCX-ZD3gV5lmoAHQxkqYoXhlzKUhpXNzWpMBu9I-SKDwhPjRynxBx11A0MjHGEtct6Bn2-HC6cvXbXphIUUzEnIg1jOOquoZP8BVatDdeixUdatJiVXjVx55eT0QA"/>
+</div>
+<span class="text-[11px] font-medium text-text-primary-light dark:text-text-primary-dark mt-1.5 bg-surface-light dark:bg-surface-dark px-2 py-0.5 rounded-full shadow-sm">김영희</span>
+</div>
+<div class="absolute bottom-[20%] right-[20%] flex flex-col items-center">
+<div class="w-14 h-14 bg-blue-100 dark:bg-blue-900 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center shadow-sm z-10">
+<img alt="Deer character icon" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6FsxPjHoX7V5iujrgNeaC3T_N8JnJWBH3zZL6eMGM3b0DH7Z519pEdzRWK524QkcLypSDR6iHdnCiQjoe6Bb8rsXWweW1VoJjxhs93Sahlqrb8HIRBXOIj669WrAXPwBKCxJJHMBGo7sIOtUM4HbYoOcoIYIkLDY6HQDLXfJs404iwl8ARXj2roZSH04PGdEvuBQGmyK9J3c2dYqycPYj3uqoKodvj80dO1ic733iLciCa-_pu46febGZ2r5k84Hc2p8jwrOUCg"/>
+</div>
+<span class="text-[11px] font-medium text-text-primary-light dark:text-text-primary-dark mt-1.5 bg-surface-light dark:bg-surface-dark px-2 py-0.5 rounded-full shadow-sm">김철현</span>
+</div>
+</div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark flex items-center gap-1 mt-2">
+                ✨ 6명과의 궁합이 궁금하다면?
+            </p>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent z-20 max-w-md mx-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-2xl font-bold text-base shadow-lg shadow-primary/30 hover:bg-primary-light transition-colors active:scale-[0.98]">
+<span class="material-icons text-xl">person_add</span>
+            나도 참여하기
+        </button>
+</div>
+</body></html>

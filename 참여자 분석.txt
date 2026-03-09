@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>참여자 분석 - 이음</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-20">
+<div class="sticky top-0 z-10 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
+<header class="flex items-center p-4 justify-between">
+<button aria-label="뒤로 가기" class="flex size-12 shrink-0 items-center text-slate-700 dark:text-slate-300 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight flex-1 text-center pr-12">참여자 분석</h2>
+</header>
+<nav class="flex overflow-x-auto no-scrollbar px-2">
+<button class="whitespace-nowrap px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+            메인
+        </button>
+<button class="whitespace-nowrap px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+            조합 궁합
+        </button>
+<button class="whitespace-nowrap px-4 py-3 text-sm font-medium text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+            모임 분석
+        </button>
+<button class="whitespace-nowrap px-4 py-3 text-sm font-bold text-primary border-b-2 border-primary">
+            참여자 분석
+        </button>
+</nav>
+</div>
+<main class="p-4 space-y-4">
+<article class="relative bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="absolute top-0 right-0 bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl">
+            ME
+        </div>
+<div class="flex items-start gap-4 mb-4">
+<div class="flex items-center justify-center rounded-full bg-primary/20 shrink-0 size-14 text-primary">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold flex items-center gap-2">
+                    나 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">INTJ · 호랑이띠</span>
+</h3>
+<p class="text-primary font-medium mt-0.5">조용한 리더형</p>
+</div>
+</div>
+<div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4 text-sm">
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">핵심 성향</span>
+<p class="text-slate-600 dark:text-slate-400">목표 지향적이며 분석적인 사고를 가졌습니다. 독립적으로 문제를 해결하는 것을 선호합니다.</p>
+</div>
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">강점</span>
+<p class="text-slate-600 dark:text-slate-400">전략적 기획, 논리적 판단력, 높은 책임감</p>
+</div>
+</div>
+</article>
+<article class="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-start gap-4 mb-4">
+<div class="flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 shrink-0 size-14 text-slate-500 dark:text-slate-300">
+<span class="material-symbols-outlined text-3xl">face</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold flex items-center gap-2">
+                    김철수 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">ISFJ · 토끼띠</span>
+</h3>
+<p class="text-slate-700 dark:text-slate-300 font-medium mt-0.5">꼼꼼한 기획자</p>
+</div>
+</div>
+<div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4 text-sm">
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">핵심 성향</span>
+<p class="text-slate-600 dark:text-slate-400">타인을 배려하며 세부사항을 놓치지 않는 성격입니다. 팀의 안정감을 제공합니다.</p>
+</div>
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">강점</span>
+<p class="text-slate-600 dark:text-slate-400">세심한 관찰력, 강한 헌신, 조화로운 관계 형성</p>
+</div>
+</div>
+</article>
+<article class="bg-gradient-to-br from-white to-slate-50 dark:from-slate-800 dark:to-slate-900 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-start gap-4 mb-4">
+<div class="flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 shrink-0 size-14 text-slate-500 dark:text-slate-300">
+<span class="material-symbols-outlined text-3xl">sentiment_satisfied</span>
+</div>
+<div>
+<h3 class="text-lg font-semibold flex items-center gap-2">
+                    이영희 <span class="text-sm font-normal text-slate-500 dark:text-slate-400">ENFP · 말띠</span>
+</h3>
+<p class="text-slate-700 dark:text-slate-300 font-medium mt-0.5">따뜻한 중재자</p>
+</div>
+</div>
+<div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4 text-sm">
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">핵심 성향</span>
+<p class="text-slate-600 dark:text-slate-400">창의적이고 열정적이며 사람들과 소통하는 것을 즐깁니다. 분위기 메이커 역할을 합니다.</p>
+</div>
+<div>
+<span class="font-semibold text-slate-700 dark:text-slate-300 block mb-1">강점</span>
+<p class="text-slate-600 dark:text-slate-400">풍부한 상상력, 뛰어난 공감 능력, 긍정적인 에너지</p>
+</div>
+</div>
+</article>
+</main>
+<nav class="fixed bottom-0 w-full bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-around items-center px-4 pb-safe pt-2 z-50">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-[10px] font-medium">홈</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">groups</span>
+<span class="text-[10px] font-medium">그룹 분석</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl">list_alt</span>
+<span class="text-[10px] font-medium">참여자 분석</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">마이페이지</span>
+</a>
+</nav>
+
+</body></html>

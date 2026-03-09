@@ -1,0 +1,149 @@
+---
+title: "이음 — 분석 엔진 규칙 테이블 ERD"
+---
+erDiagram
+    five_elements ||--o{ heavenly_stems : "오행 소속"
+    five_elements ||--o{ earthly_branches : "오행 소속"
+    five_elements ||--o{ element_relations : "오행 A"
+    five_elements ||--o{ element_relations : "오행 B"
+    five_elements ||--o{ combined_personality_templates : "일간 오행"
+    five_elements ||--o{ romance_templates : "일간 오행"
+
+    heavenly_stems ||--o{ ten_god_rules : "일간(나)"
+    heavenly_stems ||--o{ ten_god_rules : "대상 천간"
+    ten_gods ||--o{ ten_god_rules : "결과 십신"
+
+    earthly_branches ||--o{ zodiac_compatibilities : "띠 A"
+    earthly_branches ||--o{ zodiac_compatibilities : "띠 B"
+
+    mbti_types ||--o{ mbti_compatibilities : "MBTI A"
+    mbti_types ||--o{ mbti_compatibilities : "MBTI B"
+    mbti_types ||--o{ romance_templates : "MBTI 유형"
+
+    five_elements {
+        varchar code PK "wood fire earth metal water"
+        varchar name_ko "목 화 토 금 수"
+        varchar name_hanja "木 火 土 金 水"
+        varchar energy_type "에너지 특성"
+        varchar keyword "성향 키워드"
+        text description "상세 설명"
+    }
+
+    element_relations {
+        serial id PK
+        varchar element_a FK "오행 A"
+        varchar element_b FK "오행 B"
+        varchar relation_type "상생 상극 비화 등"
+        smallint score_modifier "궁합 점수 보정값"
+        text description "관계 해석문"
+    }
+
+    heavenly_stems {
+        varchar code PK "gap eul byeong 등"
+        char name_ko "갑 을 병 등"
+        char name_hanja "甲 乙 丙 등"
+        varchar element FK "소속 오행"
+        varchar yin_yang "양 음"
+        varchar personality_keyword "성향 키워드"
+        text personality_summary "성향 상세"
+    }
+
+    earthly_branches {
+        varchar code PK "ja chuk in 등"
+        char name_ko "자 축 인 등"
+        varchar zodiac_animal "쥐 소 호랑이 등"
+        varchar element FK "소속 오행"
+        varchar yin_yang "양 음"
+        varchar time_range "시간대"
+    }
+
+    ten_gods {
+        varchar code PK "bigyeon geupjae 등"
+        varchar name_ko "비견 겁재 등"
+        varchar category "비겁 식상 재성 관성 인성"
+        varchar keyword "성향 키워드"
+        text positive_trait "긍정 특성"
+        text negative_trait "부정 특성"
+        text relationship_meaning "관계 의미"
+    }
+
+    ten_god_rules {
+        serial id PK
+        varchar day_stem FK "내 일간"
+        varchar target_stem FK "상대 천간"
+        varchar ten_god FK "결과 십신"
+    }
+
+    zodiac_compatibilities {
+        serial id PK
+        varchar branch_a FK "띠 A"
+        varchar branch_b FK "띠 B"
+        varchar relation_type "삼합 육합 충 등"
+        smallint score_modifier "점수 보정값"
+        text description "관계 해석문"
+    }
+
+    mbti_types {
+        varchar code PK "INTJ ENFP 등"
+        varchar title "전략적 사색가 등"
+        text summary "종합 성향"
+        text strengths "강점"
+        text weaknesses "약점"
+        text romance_style "연애 성향"
+        text social_style "대인관계"
+        text conflict_style "갈등 패턴"
+        varchar team_role "팀 역할"
+        varchar role_category "분석가 외교관 등"
+    }
+
+    mbti_compatibilities {
+        serial id PK
+        varchar mbti_a FK "MBTI A"
+        varchar mbti_b FK "MBTI B"
+        smallint compatibility_score "궁합 점수"
+        varchar relationship_keyword "관계 키워드"
+        text good_points "잘 맞는 점"
+        text conflict_points "갈등 포인트"
+        varchar recommended_type "추천 관계"
+    }
+
+    combined_personality_templates {
+        serial id PK
+        varchar element FK "일간 오행"
+        varchar energy_direction "외향적 내향적"
+        varchar decision_style "사고형 감정형"
+        varchar combined_title "합산 타이틀"
+        text personality_text "합산 성향"
+        text strengths_text "합산 강점"
+    }
+
+    combined_compatibility_rules {
+        serial id PK
+        varchar category "분석 항목"
+        smallint saju_weight "사주 가중치 pct"
+        smallint mbti_weight "MBTI 가중치 pct"
+    }
+
+    interpretation_templates {
+        serial id PK
+        varchar template_type "템플릿 유형"
+        varchar condition_key "조건 키"
+        varchar title_text "제목"
+        text body_text "본문"
+    }
+
+    romance_templates {
+        serial id PK
+        varchar element FK "일간 오행"
+        varchar mbti_code FK "MBTI 유형"
+        text romance_text "연애 해석"
+        text social_text "대인관계 해석"
+    }
+
+    team_role_rules {
+        serial id PK
+        varchar role_code "역할 코드"
+        varchar role_name "역할명"
+        varchar mbti_pattern "MBTI 패턴"
+        varchar element_pattern "오행 패턴"
+    }
